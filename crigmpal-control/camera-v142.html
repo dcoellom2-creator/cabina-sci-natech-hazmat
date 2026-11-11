@@ -5,8 +5,17 @@
 <script>
 let data=null,speakerId='kervin';const $=id=>document.getElementById(id);
 function load(){
-  let sp=data.event.speakers[speakerId],url=(sp.cameraPushUrl||'')+'&label='+encodeURIComponent(sp.name);
-  if(!url||url==='&label='+encodeURIComponent(sp.name)){$('state').textContent='No hay enlace de cámara configurado';return}
+  const speaker = data.event.speakers[speakerId];
+  if (!speaker.cameraPushUrl) {
+    $('state').textContent = 'No hay enlace de cámara configurado';
+    return;
+  }
+
+  const url = new URL(speaker.cameraPushUrl);
+  const background = new URL('./assets/geopro-camera-background.webp', location.href);
+  url.searchParams.set('label', speaker.name);
+  url.searchParams.set('effects', '5');
+  url.searchParams.set('imagelist', JSON.stringify([background.href]));
   $('state').textContent='Abriendo cámara directa…';
   $('dot').className='dot ok';
   setTimeout(()=>location.assign(url),120);
