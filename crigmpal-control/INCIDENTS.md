@@ -86,3 +86,12 @@
 - **Corrección v0.13.1:** PDF maestro de 8 páginas, render persistente por página y registro exacto bajo `presentationDecks["daniel-mitigacion-gad"]`.
 - **QA:** escenas “Piñas 2025 en cifras” e “Indicadores de seguimiento para el GAD” verificadas visualmente en PREVIEW.
 - **Estado:** RESUELTO.
+
+
+## INC-PR-011 · Rostro del expositor ausente en transmisión Zoom
+- Fecha de reporte: 2026-12-16 (incidente anterior, fecha exacta no confirmada).
+- Síntoma reportado: enlace de cámara previsto no mostró el rostro en vivo; se recurrió a una diapositiva de respaldo.
+- Causa raíz: no confirmada; no confundir presencia de señalización con frames decodificados.
+- Mitigación implementada: estudio.html, captura directa local getUserMedia, composición canvas, guion privado, salida PROGRAM local, grabación MediaRecorder con audio local. No modifica el evento anterior ni depende de VDO.Ninja/MQTT/Firebase.
+- Verificación pendiente: permisos cámara/micrófono, imagen en movimiento, audio reproducible en un archivo de ensayo, ventana limpia compartida en Zoom desde otro dispositivo observador. Si se congela al perder foco, mantener estudio visible o usar grabación directa; Zoom debe usar su propio audio y evitar competencia por cámara.
+- Estado: código disponible; reparación del video remoto no confirmada. No se considera listo para producción sin prueba física.
